@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mehak 💖</title>
+
+<!-- Rounded Luxury Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #fde2e4, #f6c1cc);
+  font-family: 'Quicksand', sans-serif;
+  overflow: hidden;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  bottom: -40px;
+  font-size: 18px;
+  animation: float 10s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes float {
+  from { transform: translateY(0) scale(0.8); }
+  to { transform: translateY(-110vh) scale(1.4); }
+}
+
+/* Layout */
+.container {
+  position: relative;
+  z-index: 2;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: white;
+  padding: 36px 26px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+  max-width: 400px;
+  width: 90%;
+  animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #c9184a;
+  margin-bottom: 6px;
+}
+
+h2 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  color: #c9184a;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.65;
+  color: #333;
+}
+
+button {
+  margin-top: 25px;
+  padding: 13px 32px;
+  border-radius: 35px;
+  border: none;
+  background: #c9184a;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.buttons {
+  margin-top: 30px;
+  position: relative;
+  height: 120px;
+}
+
+#no {
+  background: #eee;
+  color: #333;
+  position: absolute;
+}
+
+/* Demon girl image */
+.demon {
+  width: 120px;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/09/05/audio_4d3a8d8db0.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Floating hearts -->
+<script>
+for(let i=0;i<30;i++){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(6+Math.random()*6)+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+<div class="container">
+  <div class="card" id="page">
+
+    <!-- PAGE 1 -->
+    <div id="p1">
+      <img class="demon" src="https://i.imgur.com/9ZQZQ9T.png" alt="cute demon girl">
+      <h1>MEHAK</h1>
+      <div class="subtitle">
+        (My Begham Sahiba, Baby gurl, My teddy bear & Sexy 😌)
+      </div>
+      <p>
+        This little moment was made just for you…  
+        Tap once and let it begin 💕
+      </p>
+      <button onclick="start()">Tap to start with music 🎶</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function start(){
+  const music = document.getElementById("music");
+  music.volume = 0.8;
+  music.play();
+
+  document.getElementById("page").innerHTML = `
+    <h2>My Love 💋</h2>
+    <p>
+      Loving you feels soft…  
+      and dangerous…  
+      and perfect — all at once.
+      <br><br>
+      Lets turn white walls Gary 😏  
+      I love lotus 🌸
+    </p>
+    <button onclick="question()">Continue →</button>
+  `;
+}
+
+function question(){
+  document.getElementById("page").innerHTML = `
+    <h2>So tell me… 💕</h2>
+    <p>
+      Will you be my Valentine?  
+      Today. Tomorrow. Always.
+    </p>
+    <div class="buttons">
+      <button onclick="yes()">YES 💖</button>
+      <button id="no" onmouseover="moveNo()">NO 🙃</button>
+    </div>
+  `;
+}
+
+function moveNo(){
+  const no=document.getElementById("no");
+  no.style.left=Math.random()*240+"px";
+  no.style.top=Math.random()*80+"px";
+}
+
+function yes(){
+  document.body.innerHTML=`
+    <div class="container">
+      <div class="card">
+        <h1>I knew it 😍</h1>
+        <p>
+          My Mehak…  
+          you’re my sweetest temptation ❤️
+        </p>
+      </div>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
